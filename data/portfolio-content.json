@@ -540,6 +540,19 @@
               "line": 52
             }
           }
+        ],
+        "programs": [
+          {
+            "id": "tripo-co-creation",
+            "category": "Co-creation program",
+            "organization": "Tripo Co-Creation Program",
+            "role": "Selected Member",
+            "period": "October 2026 – Present",
+            "responsibilities": [
+              "Selected for contributions and explorations in Generative 3D, Technical Art, and AI-assisted 3D production workflows, including WorldIR."
+            ],
+            "source": { "type": "user-confirmed", "date": "2026-10-11" }
+          }
         ]
       },
       "resume": {
@@ -1084,6 +1097,19 @@
               "section": "experience-title",
               "line": 44
             }
+          }
+        ],
+        "programs": [
+          {
+            "id": "tripo-co-creation",
+            "category": "共创计划",
+            "organization": "Tripo Co-Creation Program",
+            "role": "入选成员",
+            "period": "2026 年 10 月 – 至今",
+            "responsibilities": [
+              "因在生成式 3D、技术美术及 AI 辅助 3D 制作流程方面的贡献与探索（包括 WorldIR）入选。"
+            ],
+            "source": { "type": "user-confirmed", "date": "2026-10-11" }
           }
         ]
       },

@@ -36,7 +36,7 @@ Data stores asset and detail paths relative to the repository root, without a le
 
 The site is hosted under a GitHub Pages project subdirectory. Local `href`, `src`, `poster`, stylesheet, and script URLs must be relative to the containing file. Root-absolute `/assets/...` and `/projects/...` paths would incorrectly refer to the hosting domain root. Full HTTPS canonical/alternate metadata remains intentional; internal navigation does not use the deployment hostname.
 
-English images are generally under root `assets/en/...`, but its PDF is under `en/assets/resume/Kaixin_Kang_Technical_Artist_Resume_EN.pdf`. The Chinese PDF and original DOCX are under root `assets/resume/`. Preserve all resume files unchanged.
+English images are generally under root `assets/en/...`, but its PDF is under `en/assets/resume/Kaixin_Kang_Technical_Artist_Resume_EN.pdf`. The Chinese PDF and original DOCX are under root `assets/resume/`. Main-site rebuilds must preserve these standalone resume documents unless the user explicitly requests resume changes. The 2026-10-11 resume update places WORLDIR first in both HTML/PDF editions; the original DOCX remains archived unchanged.
 
 Keep `#main`, `#work`, `#skills`, `#about`, `#interests`, and `#contact` in every generated route. Preserve root `#linkedin` as a compatibility target because unchanged Chinese detail pages link there. No real LinkedIn profile was supplied: never invent a URL or turn the existing placeholder into an external profile.
 

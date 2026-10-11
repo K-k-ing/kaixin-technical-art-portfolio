@@ -229,7 +229,7 @@ li {
   margin: 0;
 }
 
-@media (max-width: 800px) {
+@media screen and (max-width: 800px) {
   html {
     background: #fff;
   }
@@ -269,7 +269,7 @@ li {
   }
 }
 
-@media (max-width: 480px) {
+@media screen and (max-width: 480px) {
   .resume-header {
     grid-template-columns: minmax(0, 1fr) 4rem;
     gap: 0.8rem;
@@ -281,7 +281,7 @@ li {
 
 @page {
   size: A4;
-  margin: 0;
+  margin: 13mm 15mm 12mm;
 }
 
 @media print {
@@ -290,14 +290,22 @@ li {
     background: #fff;
   }
 
+  body { line-height: 1.42; }
+  section { padding-top: 0.8rem; }
+  section + section { margin-top: 1rem; }
+  .resume-entry + .resume-entry { margin-top: 0.8rem; padding-top: 0.6rem; }
+  li { margin-bottom: 0.3rem; }
+  .skills-list { gap: 0.4rem; }
+
   .resume-actions {
     display: none;
   }
 
   .resume-page {
-    width: 210mm;
-    min-height: 297mm;
+    width: auto;
+    min-height: 0;
     margin: 0;
+    padding: 0;
     box-shadow: none;
   }
 
@@ -306,5 +314,5 @@ li {
   }
 
   h2, h3, .entry-heading { break-after: avoid; }
-  li, .skills-list div { break-inside: avoid; }
+  li, .skills-list div, .resume-entry { break-inside: avoid; }
 }

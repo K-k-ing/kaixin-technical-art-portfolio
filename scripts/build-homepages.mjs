@@ -89,6 +89,7 @@ ${heading('02',u.library,u.library)}
 <section id="experience" class="kp-section kp-experience"><div class="kp-wrap">
 ${heading('03',u.experience,u.experience)}
 ${c.experience.entries.map(e=>`<article class="kp-experience-row"><p class="kp-experience-label">${esc(u.professional)}</p><div class="kp-experience-content"><h3>${esc(e.organization)}</h3><p class="kp-experience-role">${esc(e.role)}</p><p class="kp-experience-period">${esc(e.period)}</p><ul>${e.responsibilities.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div></article>`).join('')}
+${(c.experience.programs || []).map(e=>`<article id="${esc(e.id)}" class="kp-experience-row"><p class="kp-experience-label">${esc(e.category)}</p><div class="kp-experience-content"><h3>${esc(e.organization)}</h3><p class="kp-experience-role">${esc(e.role)}</p><p class="kp-experience-period">${esc(e.period)}</p><ul>${e.responsibilities.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div></article>`).join('')}
 <div class="kp-experience-row"><p class="kp-experience-label">${esc(u.personal)}</p><div class="kp-experience-content kp-project-inline">${projects.map(p=>`<a href="${href(p.locales[locale].projectUrl)}">${esc(p.locales[locale].title.split(' — ')[0])} ${arrow}</a>`).join('')}</div></div>
 <div class="kp-experience-row"><p class="kp-experience-label">${esc(u.community)}</p><div class="kp-experience-content">${paragraph(u.communityText)}</div></div>
 </div></section>
