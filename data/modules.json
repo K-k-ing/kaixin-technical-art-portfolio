@@ -5,9 +5,23 @@
     {
       "id": "playground",
       "namespace": "playground-",
-      "status": "coming-soon",
-      "href": null,
-      "enabled": false
+      "status": "ready",
+      "href": "playground/space/index.html",
+      "enabled": true,
+      "interfaceLanguage": "zh-CN",
+      "release": "v9-code + v9-assets + v10-music",
+      "locales": {
+        "en": {
+          "description": "Fly through Kian’s illustrated galaxy and explore WORLDIR, MATE, procedural systems and an AI NPC camp.",
+          "note": "Chinese-language 2.5D browser demo · Desktop and touch controls · Music on by default, with manual mute; browser permission may require a first interaction. Local simulations, not live AI services.",
+          "cta": "Enter Playground"
+        },
+        "zh": {
+          "description": "驾驶飞船探索作品星系，降落 WORLDIR、MATE、程序化搭建与 AI NPC 营地。",
+          "note": "2.5D 浏览器交互演示 · 支持键盘与触屏 · 音乐默认开启，可手动静音；浏览器限制时首次操作后播放。各落点为本地交互示意，未连接实时 AI 服务。",
+          "cta": "进入 Playground"
+        }
+      }
     },
     {
       "id": "worldir-interactive",

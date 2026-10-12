@@ -185,7 +185,8 @@ if (!options.protectedOnly) {
     }
     if (route.file === 'index.html') check(dom.ids.has('linkedin'), 'index.html: preserve #linkedin for protected Chinese detail-page backlinks.');
     const links = dom.tags.filter((tag) => tag.name === 'a' && tag.attrs.href);
-    check(links.some((tag) => tag.attrs.href === '#playground'), `${route.file}: AI Playground must link to the in-page #playground coming-soon section.`);
+    check(links.some((tag) => tag.attrs.href === '#playground'), `${route.file}: AI Playground must link to the in-page #playground section.`);
+    check(links.some((tag) => tag.attrs.href.endsWith(`playground/space/index.html?lang=${route.locale}`)), `${route.file}: missing locale-aware Playground entry.`);
     for (const slug of expectedSlugs) {
       const destination = path.resolve(root, route.locale === 'en' ? `en/projects/${slug}.html` : `projects/${slug}.html`);
       check(links.some((tag) => {
@@ -252,7 +253,13 @@ if (!options.protectedOnly) {
     for (const [id, namespace] of [['playground', 'playground-'], ['worldir-interactive', 'worldir-']]) {
       const module = modules.modules?.find((item) => item.id === id);
       check(module?.namespace === namespace, `Future module ${id}: namespace must be ${namespace}.`);
-      check(module?.status === 'coming-soon' && module?.href === null && module?.enabled === false, `Future module ${id}: must remain coming-soon, href null, enabled false in Phase 1.`);
+      if (id === 'playground') {
+        check(module?.status === 'ready' && module?.href === 'playground/space/index.html' && module?.enabled === true, 'Playground must point to the integrated independent route.');
+        check(exists(path.join(root, module?.href || 'missing')), 'Playground entry must exist.');
+        for (const locale of ['en', 'zh']) check(Boolean(module?.locales?.[locale]?.cta && module?.locales?.[locale]?.note), `Playground needs ${locale} entry text and demo disclosure.`);
+      } else {
+        check(module?.status === 'coming-soon' && module?.href === null && module?.enabled === false, `Future module ${id}: must remain coming-soon, href null, enabled false.`);
+      }
     }
   }
 }

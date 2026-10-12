@@ -8,6 +8,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const content = JSON.parse(fs.readFileSync(path.join(root, 'data/portfolio-content.json'), 'utf8'));
 const projectData = JSON.parse(fs.readFileSync(path.join(root, 'data/projects.json'), 'utf8'));
 const skills = JSON.parse(fs.readFileSync(path.join(root, 'data/skills.json'), 'utf8'));
+const modules = JSON.parse(fs.readFileSync(path.join(root, 'data/modules.json'), 'utf8'));
+const playground = modules.modules.find(module => module.id === 'playground');
 const projects = [...projectData.projects].sort((a,b) => a.rank - b.rank);
 const site = 'https://k-k-ing.github.io/kaixin-technical-art-portfolio/';
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19,6 +21,8 @@ const ui = {
 
 function render(locale, output) {
   const c = content.locales[locale], u = ui[locale];
+  const playable = playground?.enabled === true && playground.status === 'ready' && playground.href;
+  const playCopy = playground?.locales?.[locale];
   const prefix = output.includes('/') ? '../' : './';
   const url = raw => /^(?:https?:|mailto:|tel:|#)/.test(raw) ? raw : prefix + raw;
   const href = raw => esc(url(raw));
@@ -84,7 +88,7 @@ ${heading('01',u.selected,c.work.heading,c.work.intro[0])}
 ${heading('02',u.library,u.library)}
 <div class="kp-filter-bar"><div class="kp-filters" role="group" aria-label="${esc(u.library)}">${[['all',u.all],['spatial-ai',u.spatial],['technical-art',u.technical],['tools',u.tools],['interactive',u.interactive]].map(([id,label])=>`<button type="button" data-filter="${id}" aria-pressed="${id==='all'}" aria-controls="kp-library-grid">${esc(label)}</button>`).join('')}</div><p id="kp-filter-count" aria-live="polite" aria-atomic="true" data-count-label="${u.count}">${projects.length} ${u.count}</p></div>
 <div class="kp-library-grid" id="kp-library-grid">${projects.map(library).join('\n')}</div>
-<aside id="playground" class="kp-playground" aria-labelledby="kp-playground-title" data-module="playground" data-status="coming-soon"><div class="kp-playground-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m16 3 11 6v14l-11 6-11-6V9L16 3Zm0 12v14M5 9l11 6 11-6M16 3v12"/></svg></div><div class="kp-playground-copy"><h3 id="kp-playground-title">${esc(u.playTitle)}</h3><p>${esc(u.playCopy)}</p><p>${esc(u.playNote)}</p></div><span class="kp-coming-soon">${esc(u.soon)}</span></aside>
+<aside id="playground" class="kp-playground" aria-labelledby="kp-playground-title" data-module="playground" data-status="${playable?'ready':'coming-soon'}"><div class="kp-playground-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m16 3 11 6v14l-11 6-11-6V9L16 3Zm0 12v14M5 9l11 6 11-6M16 3v12"/></svg></div><div class="kp-playground-copy"><h3 id="kp-playground-title">${esc(u.playTitle)}</h3><p>${esc(playable?playCopy.description:u.playCopy)}</p><p>${esc(playable?playCopy.note:u.playNote)}</p></div>${playable?`<a class="kp-button kp-button-primary kp-playground-launch" href="${href(playground.href+'?lang='+locale)}">${esc(playCopy.cta)} ${arrow}</a>`:`<span class="kp-coming-soon">${esc(u.soon)}</span>`}</aside>
 </div></section>
 <section id="experience" class="kp-section kp-experience"><div class="kp-wrap">
 ${heading('03',u.experience,u.experience)}

@@ -1,6 +1,6 @@
 # Main homepage module contract
 
-This document describes Phase 1 and the subsequently approved project-page theme. The user has approved publishing the main portfolio. Future games and interactive WORLDIR modules remain unimplemented.
+This document describes the main portfolio and its independent module boundaries. The previously approved main portfolio is published. On 2026-10-12, the user reviewed the local KIAN / EXPLORER integration (v9 code + v9 assets + v10 music) and explicitly approved GitHub Pages publication, including the default-on/manual-mute music change. The future standalone WORLDIR interactive module remains unimplemented.
 
 ## Ownership and generated output
 
@@ -11,7 +11,7 @@ The homepage source of truth is:
 - `scripts/build-homepages.mjs`: dependency-free Node renderer for the three homepage routes.
 - `design-tokens.css`: homepage design tokens, all prefixed `--kp-`.
 - `homepage.css` and `homepage.js`: isolated homepage layout and behavior.
-- `data/modules.json`: inert future-module declarations, not implemented modules.
+- `data/modules.json`: active Playground route and bilingual entry copy, plus inert future-module declarations.
 
 The files `index.html`, `en/index.html`, and `zh/index.html` are generated. Do not edit them by hand: edit data or renderer and regenerate. Each generated file must include a notice naming `scripts/build-homepages.mjs`.
 
@@ -45,10 +45,22 @@ Keep `#main`, `#work`, `#skills`, `#about`, `#interests`, and `#contact` in ever
 | Module | Namespace | Phase 1 state | Navigation |
 |---|---|---|---|
 | Main portfolio | `kp-`; tokens `--kp-*` | Active homepage | Three generated routes |
-| AI Playground | `playground-` | `coming-soon`, disabled | Main navigation targets local `#playground` |
+| AI Playground | `playground-` integration; isolated document | `ready`, reviewed and approved for release on 2026-10-12 | Main navigation targets `#playground`; CTA opens `playground/space/index.html?lang=en` or `?lang=zh` |
 | Future WORLDIR interactive module | `worldir-` | `coming-soon`, disabled | No href or route |
 
-`data/modules.json` stores future `href` values as JSON `null`, not `#`, an empty string, a nonexistent `.html` file, or a guessed route. The AI Playground teaser is a real, accessible section with `id="playground"` on the main homepage; it does not imply the game or module exists. Existing WORLDIR project detail links remain active and are independent of this future-module declaration.
+`data/modules.json` stores unimplemented future `href` values as JSON `null`, not dummy links. The `#playground` section now links to the independently integrated galaxy. Existing WORLDIR project detail links remain active and independent; the galaxy's WORLDIR station is explicitly a local simulation, not the real scene compiler.
+
+### KIAN / EXPLORER integration (2026-10-12)
+
+- Runtime entry: `playground/space/index.html`. Preserve the package's `space/` directory depth: three station modules import `../projects-data.js` and load recorded images from `../assets/evidence/`.
+- Only required runtime JS/HTML/CSS, the image atlas, sky, atlas map, guarded music WAV, public project data and 14 recorded images are included. The legacy campus, tests, QA screenshots, private `.openai` hosting config, package manager files, music-generation tools and verification documents stay outside the public repository.
+- No build, CDN, Three.js or server-side API is needed for this 2.5D Canvas experience. Main homepages do not preload its runtime/media.
+- `portfolio-links.js` accepts only `lang=en` or `lang=zh` and maps return links to the matching homepage's `#playground`. No arbitrary return URL is accepted. Existing public case-study links are rebased to this site's locale-specific routes, including under the GitHub Pages project prefix.
+- The supplied game UI remains Chinese. Both homepage entries disclose this, describe the four landings, and distinguish local simulations from live AI services. Returning to the English site does not claim an English game translation.
+- `portfolio-integration.css` affects only this independent document. The existing game styles never load on the main portfolio. Navigating away releases the document; the game's station-specific cleanup stays intact.
+- Per the user's 2026-10-12 follow-up, music is enabled by default and can be manually muted. Autoplay is attempted without overriding browser policy; if blocked, a trusted pointer/key interaction resumes it. A gesture on the mute control does not auto-unlock first, and manual mute survives station/visibility changes. Reload restores the default-on preference. Keep the supplied 68-second guarded WAV and its [2,66) loop; do not loop the whole file. Subjective listening and real-device audio output require user review.
+- The prior `href="/"` legacy-game link is replaced with a real portfolio return, avoiding the GitHub Pages domain root. Portfolio returns are available in flight/NPC mode, the project menu and station footers.
+- `ready` denotes an implemented entry, not blanket permission to deploy. This release was explicitly accepted by the user on 2026-10-12; later changes still require their own publication authorization.
 
 Future integration, when separately authorized, must preserve these boundaries:
 
@@ -74,7 +86,7 @@ The homepage remains useful without JavaScript. JavaScript enhances navigation, 
 - Three generated routes, correct HTML languages, generator notices, required compatibility anchors, and isolated assets.
 - Every homepage local anchor/link, image, script, stylesheet, video/poster, source/srcset target, plus all protected detail/resume local anchor backlinks.
 - The five locale-correct project links in every route; bilingual manifest entries, categories, media dimensions/alt text, and section completeness.
-- `--kp-*` tokens, relative stylesheet resource paths, user-initiated videos, and inert coming-soon module state.
+- `--kp-*` tokens, relative stylesheet resource paths, user-initiated videos, locale-aware Playground entry and inert unimplemented module state.
 
 The portable protected baseline is stored at `scripts/protected-source-baseline.json`. It was copied from the read-only audit at baseline commit `ac675f8fe6b5dc1741f6a6de87a4322412055a1f`; it must not be regenerated from changed files. The original audit copy is also retained in the local task artifact directory outside the repository.
 

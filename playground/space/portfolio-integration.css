@@ -1,0 +1,11 @@
+/* No shared homepage styles: the galaxy is an isolated full-page experience. */
+.playground-brand-group { display: flex; flex-direction: column; gap: 8px; }
+.playground-return { font-size: 11px; letter-spacing: .02em; color: var(--cream); text-decoration: underline; text-underline-offset: 4px; padding-block: 4px; width: fit-content; }
+.station-audio .playground-return { margin-inline: auto 22px; }
+@media (max-width: 640px) {
+  .playground-brand-group { gap: 4px; }
+  .station-audio { gap: 8px; padding-inline: 12px; }
+  .station-audio > span { font-size: 9px; letter-spacing: 0; }
+  .station-audio small { display: none; }
+  .station-audio .playground-return { margin-inline: auto 0; font-size: 10px; }
+}
