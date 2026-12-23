@@ -52,7 +52,7 @@ export function mount(host, { onExit = () => {}, onComplete = () => {}, reducedM
         </aside>
       </div>
       <footer class="mate-station-footer"><span>浏览器材质示意 · 未运行 MATE 原程序，不输出 PBR</span><a class="mate-station-source" target="_blank" rel="noopener noreferrer">查看 MATE V2 案例 ↗</a></footer>
-      <details class="mate-station-evidence"><summary>查看已公开原型截图 · 已记录证据</summary><p>下图来自早期飞行器实验，与上方浏览器参数独立。相机材质编辑、4K 烘焙与跨引擎对照见 MATE V2 案例。</p><div class="mate-station-evidence-grid"></div></details>
+      <details class="mate-station-evidence"><summary>查看已公开原型截图 · 已记录证据</summary><p>下图来自早期飞行器实验，与上方模拟参数无关。MATE V2 的 12 项功能索引可直接查看选区保护、4K 烘焙和跨引擎验证案例。</p><div class="mate-station-evidence-grid"></div></details>
     </div>`;
   host.append(root);
   const $ = (selector) => root.querySelector(selector);
@@ -246,11 +246,18 @@ export function mount(host, { onExit = () => {}, onComplete = () => {}, reducedM
 
   const source=$('.mate-station-source');
   source.href = project.externalUrl;
-  if (new URLSearchParams(location.search).get('lang') === 'en') source.textContent = 'View MATE V2 case study ↗';
+  const english = new URLSearchParams(location.search).get('lang') === 'en';
+  if (english) {
+    $('.mate-station-footer span').textContent = 'Browser simulation only · No MATE runtime or PBR export';
+    source.textContent = 'View MATE V2 case study ↗';
+    $('.mate-station-evidence summary').textContent = 'View early prototype screenshots';
+    $('.mate-station-evidence p').textContent = 'These aircraft images come from an earlier experiment, independent of the controls above. The 12-feature index in MATE V2 links to mask protection, 4K baking and cross-engine tests.';
+  }
   for(const item of project?.gallery?.slice(0,2)||[]){
     const figure=document.createElement('figure');const img=document.createElement('img');const caption=document.createElement('figcaption');
-    img.src=new URL(`../${item.src.replace(/^\.\//,'')}`,import.meta.url).href;img.alt=item.captionZh;img.loading='lazy';caption.textContent=item.captionZh;
-    img.addEventListener('error',()=>{img.hidden=true;caption.textContent=`${item.captionZh}（图像暂未加载，请查看公开案例）`;},{signal});figure.append(img,caption);$('.mate-station-evidence-grid').append(figure);
+    const label = english ? item.captionEn : item.captionZh;
+    img.src=new URL(`../${item.src.replace(/^\.\//,'')}`,import.meta.url).href;img.alt=label;img.loading='lazy';caption.textContent=label;
+    img.addEventListener('error',()=>{img.hidden=true;caption.textContent=label+(english?' (Image unavailable. See the case study.)':'（图像暂未加载，请查看公开案例）');},{signal});figure.append(img,caption);$('.mate-station-evidence-grid').append(figure);
   }
   const observer=typeof ResizeObserver==='function'?new ResizeObserver(resize):null;
   observer?.observe(canvas);window.addEventListener('resize',resize,{signal});

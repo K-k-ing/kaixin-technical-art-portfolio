@@ -53,16 +53,16 @@ export const PROJECTS = [
     "titleEn": "MATE V2 — Material Studio",
     "titleZh": "MATE V2 — 材质工作室",
     "category": "mate",
-    "summaryEn": "Inspect GLB assets, review external-model material proposals, bind actual targets and iterate editable paint-chipping and dust effects. Compare two published screenshots of the same aircraft.",
-    "summaryZh": "检查 GLB、审核外部模型材质建议、绑定真实目标，并迭代可编辑掉漆与积灰效果。对比同一飞行器的两张公开截图。",
+    "summaryEn": "Compare two views of the aircraft in this browser simulation. The MATE V2 case study shows how artists refine AI masks, protect artwork and bake 4K textures for GLB models.",
+    "summaryZh": "在浏览器模拟中对比飞行器的两种外观。MATE V2 案例展示了如何在 GLB 模型上修正 AI 选区、保护图案并烘焙 4K 贴图。",
     "techStack": [
       "Electron",
       "TypeScript",
       "Three.js",
-      "Qwen",
-      "Web Workers"
+      "React",
+      "Python"
     ],
-    "status": "Completed Prototype",
+    "status": "In Development",
     "demoType": "INTERACTIVE SIMULATION",
     "evidenceSources": [
       {

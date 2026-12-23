@@ -147,7 +147,7 @@ function renderMateRedirect(locale) {
     const target = new URL(document.querySelector('link[rel="canonical"]').href);
     const sections = new Map([
       ['demo', 'camera'], ['mate-overview', 'overview'], ['full-demo', 'workflow'],
-      ['capabilities', 'workflow'], ['ai-understanding', 'ai'], ['region-control', 'geometry'],
+      ['capabilities', 'features'], ['ai-understanding', 'ai'], ['region-control', 'geometry'],
       ['weathering-controls', 'layers'], ['material-control', 'layers'], ['control', 'layers'],
       ['architecture', 'research'], ['contribution', 'credits'], ['next', 'credits']
     ]);
