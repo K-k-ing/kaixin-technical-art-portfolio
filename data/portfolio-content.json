@@ -44,11 +44,11 @@
         },
         {
           "property": "og:image",
-          "content": "https://k-k-ing.github.io/kaixin-technical-art-portfolio/assets/en/mate/screens/effect-stack.webp"
+          "content": "https://k-k-ing.github.io/kaixin-technical-art-portfolio/assets/projects/mate-v2/camera-wine.webp"
         },
         {
           "property": "og:image:alt",
-          "content": "MATE's English interface showing an aircraft asset and editable surface effects"
+          "content": "Vintage camera with burgundy leather and worn brass edges in MATE V2"
         },
         {
           "name": "twitter:card",
@@ -155,10 +155,10 @@
         ],
         "media": [
           {
-            "src": "assets/en/mate/screens/effect-stack.webp",
-            "alt": "MATE's English interface: aircraft surface preview with editable paint-chipping controls",
-            "width": "2559",
-            "height": "1377",
+            "src": "assets/projects/mate-v2/camera-wine.webp",
+            "alt": "Vintage camera with burgundy leather and worn brass edges in MATE V2",
+            "width": "801",
+            "height": "560",
             "fetchpriority": "high",
             "data-hide-on-error": ""
           }
@@ -166,11 +166,11 @@
         "mediaLinks": [
           {
             "text": "",
-            "href": "en/projects/mate.html",
-            "aria-label": "Explore MATE"
+            "href": "https://k-k-ing.github.io/MATE-v2/en/projects/mate-v2.html",
+            "aria-label": "Explore MATE V2"
           }
         ],
-        "html": "<section class=\"hero\" aria-labelledby=\"hero-title\">\n      <div class=\"container hero-grid\">\n        <div class=\"hero-copy\" data-reveal>\n          <h1 id=\"hero-title\">Technical<br>Artist</h1>\n          <p class=\"hero-subtitle\">Procedural tools · Asset pipelines · Real-time workflows</p>\n          <div class=\"hero-intro\">\n            <p>I build artist-facing tools and explore AI-assisted asset pipelines for real-time production.</p>\n            <p>My background in public art and spatial design shapes how I approach Unreal Engine 5 tools, Blender Python automation, editable controls, and practical technical documentation.</p>\n          </div>\n          <p class=\"hero-status\">NetEase Games · ArtSpark Intern<br>Technical Art / AI Pipelines · Aug 2026–present</p>\n          <div class=\"button-row\">\n            <a class=\"button button-primary\" href=\"#work\">Explore work</a><a class=\"button\" href=\"en/resume-source.html\">View resume</a>\n            <a class=\"button\" href=\"https://github.com/K-k-ing\" target=\"_blank\" rel=\"noreferrer\">GitHub</a><a class=\"button\" href=\"mailto:122880509@qq.com\">Get in touch</a>\n          </div>\n        </div>\n        <figure class=\"hero-media hero-media-mate\" data-reveal data-optional-media>\n          <a href=\"en/projects/mate.html\" aria-label=\"Explore MATE\"><img src=\"assets/en/mate/screens/effect-stack.webp\" alt=\"MATE's English interface: aircraft surface preview with editable paint-chipping controls\" width=\"2559\" height=\"1377\" fetchpriority=\"high\" data-hide-on-error></a>\n        </figure>\n      </div>\n    </section>",
+        "html": "<section class=\"hero\" aria-labelledby=\"hero-title\">\n      <div class=\"container hero-grid\">\n        <div class=\"hero-copy\" data-reveal>\n          <h1 id=\"hero-title\">Technical<br>Artist</h1>\n          <p class=\"hero-subtitle\">Procedural tools · Asset pipelines · Real-time workflows</p>\n          <div class=\"hero-intro\">\n            <p>I build artist-facing tools and explore AI-assisted asset pipelines for real-time production.</p>\n            <p>My background in public art and spatial design shapes how I approach Unreal Engine 5 tools, Blender Python automation, editable controls, and practical technical documentation.</p>\n          </div>\n          <p class=\"hero-status\">NetEase Games · ArtSpark Intern<br>Technical Art / AI Pipelines · Aug 2026–present</p>\n          <div class=\"button-row\">\n            <a class=\"button button-primary\" href=\"#work\">Explore work</a><a class=\"button\" href=\"en/resume-source.html\">View resume</a>\n            <a class=\"button\" href=\"https://github.com/K-k-ing\" target=\"_blank\" rel=\"noreferrer\">GitHub</a><a class=\"button\" href=\"mailto:122880509@qq.com\">Get in touch</a>\n          </div>\n        </div>\n        <figure class=\"hero-media hero-media-mate\" data-reveal data-optional-media>\n          <a href=\"https://k-k-ing.github.io/MATE-v2/en/projects/mate-v2.html\" aria-label=\"Explore MATE V2\"><img src=\"assets/projects/mate-v2/camera-wine.webp\" alt=\"Vintage camera with burgundy leather and worn brass edges in MATE V2\" width=\"801\" height=\"560\" fetchpriority=\"high\" data-hide-on-error></a>\n        </figure>\n      </div>\n    </section>",
         "titleHtml": "Technical<br>Artist"
       },
       "work": {
@@ -622,11 +622,11 @@
         },
         {
           "property": "og:image",
-          "content": "https://k-k-ing.github.io/kaixin-technical-art-portfolio/assets/projects/mate/screens/material-profile.webp"
+          "content": "https://k-k-ing.github.io/kaixin-technical-art-portfolio/assets/projects/mate-v2/camera-wine.webp"
         },
         {
           "property": "og:image:alt",
-          "content": "MATE 桌面材质工具的真实界面与飞行器材质预览"
+          "content": "MATE V2 中换成酒红色皮革、保留金属边缘磨损的复古相机"
         },
         {
           "name": "twitter:card",
@@ -720,10 +720,10 @@
         ],
         "media": [
           {
-            "src": "assets/projects/mate/screens/material-profile.webp",
-            "alt": "MATE 真实软件界面：飞行器材质预览与可编辑 PBR 参数",
-            "width": "2559",
-            "height": "1335",
+            "src": "assets/projects/mate-v2/camera-wine.webp",
+            "alt": "MATE V2 中换成酒红色皮革、保留金属边缘磨损的复古相机",
+            "width": "801",
+            "height": "560",
             "fetchpriority": "high",
             "data-hide-on-error": ""
           }
@@ -731,11 +731,11 @@
         "mediaLinks": [
           {
             "text": "",
-            "href": "projects/mate.html",
-            "aria-label": "了解 MATE 材质工具"
+            "href": "https://k-k-ing.github.io/MATE-v2/projects/mate-v2.html",
+            "aria-label": "了解 MATE V2 材质工具"
           }
         ],
-        "html": "<section class=\"hero\" aria-labelledby=\"hero-title\">\n      <div class=\"container hero-grid\">\n        <div class=\"hero-copy\" data-reveal>\n          <h1 id=\"hero-title\">技术美术</h1>\n          <p class=\"hero-subtitle\">程序化工具 · 生产管线 · 实时制作</p>\n          <div class=\"hero-intro\">\n            <p>我是一名技术美术，专注于程序化工具、AI 辅助资产管线与实时制作工作流。</p>\n            <p>公共艺术与空间设计的学习背景，让我更关注 Unreal Engine 5 工具开发、Blender Python 自动化、美术可用的参数控制，以及面向实际制作的技术文档。</p>\n          </div>\n          <p class=\"hero-status\">网易互娱 ArtSpark 实习生 · 技术美术 / AI 管线 · 2026 年 8 月至今</p>\n          <div class=\"button-row\">\n            <a class=\"button button-primary\" href=\"#work\">浏览作品</a>\n            <a class=\"button\" href=\"resume-source.html\">查看简历</a>\n            <a class=\"button\" href=\"https://github.com/K-k-ing\" target=\"_blank\" rel=\"noreferrer\">GitHub</a>\n            <a class=\"button\" href=\"mailto:122880509@qq.com\">联系我</a>\n          </div>\n        </div>\n\n        <figure class=\"hero-media hero-media-mate\" data-reveal data-optional-media>\n          <a href=\"projects/mate.html\" aria-label=\"了解 MATE 材质工具\"><img src=\"assets/projects/mate/screens/material-profile.webp\" alt=\"MATE 真实软件界面：飞行器材质预览与可编辑 PBR 参数\" width=\"2559\" height=\"1335\" fetchpriority=\"high\" data-hide-on-error></a>\n        </figure>\n      </div>\n    </section>",
+        "html": "<section class=\"hero\" aria-labelledby=\"hero-title\">\n      <div class=\"container hero-grid\">\n        <div class=\"hero-copy\" data-reveal>\n          <h1 id=\"hero-title\">技术美术</h1>\n          <p class=\"hero-subtitle\">程序化工具 · 生产管线 · 实时制作</p>\n          <div class=\"hero-intro\">\n            <p>我是一名技术美术，专注于程序化工具、AI 辅助资产管线与实时制作工作流。</p>\n            <p>公共艺术与空间设计的学习背景，让我更关注 Unreal Engine 5 工具开发、Blender Python 自动化、美术可用的参数控制，以及面向实际制作的技术文档。</p>\n          </div>\n          <p class=\"hero-status\">网易互娱 ArtSpark 实习生 · 技术美术 / AI 管线 · 2026 年 8 月至今</p>\n          <div class=\"button-row\">\n            <a class=\"button button-primary\" href=\"#work\">浏览作品</a>\n            <a class=\"button\" href=\"resume-source.html\">查看简历</a>\n            <a class=\"button\" href=\"https://github.com/K-k-ing\" target=\"_blank\" rel=\"noreferrer\">GitHub</a>\n            <a class=\"button\" href=\"mailto:122880509@qq.com\">联系我</a>\n          </div>\n        </div>\n\n        <figure class=\"hero-media hero-media-mate\" data-reveal data-optional-media>\n          <a href=\"https://k-k-ing.github.io/MATE-v2/projects/mate-v2.html\" aria-label=\"了解 MATE V2 材质工具\"><img src=\"assets/projects/mate-v2/camera-wine.webp\" alt=\"MATE V2 中换成酒红色皮革、保留金属边缘磨损的复古相机\" width=\"801\" height=\"560\" fetchpriority=\"high\" data-hide-on-error></a>\n        </figure>\n      </div>\n    </section>",
         "titleHtml": "技术美术"
       },
       "work": {

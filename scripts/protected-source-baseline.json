@@ -43,5 +43,23 @@
   "authorizedResumeUpdate": {
     "date": "2026-10-11",
     "reason": "User-requested WORLDIR-first bilingual resumes; synchronize previously confirmed positioning, Creative Space and internship dates. Six resume HTML/CSS/PDF hashes refreshed after two-page render QA; all other protected hashes and the original Word file remain unchanged."
+  },
+  "authorizedMateV2": {
+    "baseCommit": "40b522e1c0d02fc8b8a54a81eeeedc90a7e990d4",
+    "reason": "Localized MATE V2 redirects, project navigation and resume hyperlinks. Original pre-migration hashes kept above.",
+    "files": {
+      "projects/mate.html": "56948DE611B74111AEBAB7F0FBEE12421A888459B617624C09D365977BE22042",
+      "projects/asset-weathering.html": "56948DE611B74111AEBAB7F0FBEE12421A888459B617624C09D365977BE22042",
+      "projects/worldir.html": "09E402BFA680708D87845E8343011A22A007FE1658407B8C98D653B0527D7D4A",
+      "projects/track-assembly.html": "903E5A173A00D86919D47E866C4331531E1BED5805F183F56BE2EDFAA34B62B2",
+      "resume-source.html": "B5A3E0B2608D9B4792FBB9352F1C607A24586AFAD11F19325CED562088E919E6",
+      "en/projects/mate.html": "4FAA33DD1E3A1D7B8A68BD0CA6B540E5304B281E2DF99989296D791A4F24F755",
+      "en/projects/asset-weathering.html": "4FAA33DD1E3A1D7B8A68BD0CA6B540E5304B281E2DF99989296D791A4F24F755",
+      "en/projects/worldir.html": "A6C94827B002F8002793311289721A2F784FDC39D6C8A3A2418AD982BB3C3378",
+      "en/projects/track-assembly.html": "BCFECF5C0DE39B26F56599FFCE4CE2131391381DDCD21B4ABACA5CB9CE7D9DB4",
+      "en/resume-source.html": "8453404EEB1A6BCF2792D4824DE04D5EFC1FB7FA39D8B249690C8CAB9C18F9B1",
+      "assets/resume/Kaixin_Kang_Technical_Artist_Resume.pdf": "72D3FCE958E897B21D94A0B173B30986022A09800661C4496A93AB3ABBCDC3A9",
+      "en/assets/resume/Kaixin_Kang_Technical_Artist_Resume_EN.pdf": "111EC0E84101299C44170D7A8B3F21FA006378251DAB8016A74156454E003CB7"
+    }
   }
 }

@@ -90,9 +90,9 @@
       ],
       "locales": {
         "en": {
-          "title": "MATE — AI Material Analysis & Procedural Weathering",
+          "title": "MATE V2 — Material Editing for AI-Generated 3D Assets",
           "subtitle": null,
-          "summary": "A desktop material tool I developed to connect multi-view AI analysis, human review, region binding, and an editable effect stack—so surface changes on existing 3D assets remain inspectable, adjustable, and comparable.",
+          "summary": "I built MATE to edit materials on AI-generated models. The case study covers recoloring worn camera leather, baking 4K maps and comparing results in Blender and Unreal Engine.",
           "status": "02 / Core project · Personal tool prototype",
           "techTags": [
             "Electron",
@@ -102,24 +102,24 @@
             "Material tools"
           ],
           "media": {
-            "src": "assets/en/mate/screens/effect-stack.webp",
-            "alt": "An aircraft in MATE with an editable surface-effect stack",
-            "width": 2559,
-            "height": 1377
+            "src": "assets/projects/mate-v2/camera-wine.webp",
+            "alt": "Vintage camera with burgundy leather and worn brass edges in MATE V2",
+            "width": 801,
+            "height": 560
           },
-          "projectUrl": "en/projects/mate.html",
-          "ariaLabel": "View the MATE project",
+          "projectUrl": "https://k-k-ing.github.io/MATE-v2/en/projects/mate-v2.html",
+          "ariaLabel": "View the MATE V2 case study",
           "ctaLabel": "View project",
-          "html": "<a class=\"project-link project-link-featured\" href=\"en/projects/mate.html\" aria-label=\"View the MATE project\">\n              <div class=\"project-media project-media-mate\" data-optional-media><img src=\"assets/en/mate/screens/effect-stack.webp\" alt=\"An aircraft in MATE with an editable surface-effect stack\" width=\"2559\" height=\"1377\" loading=\"lazy\" decoding=\"async\" data-hide-on-error></div>\n              <div class=\"project-copy\">\n                <p class=\"project-index\">02 / Core project · Personal tool prototype</p>\n                <h3>MATE — AI Material Analysis &amp; Procedural Weathering</h3>\n                <p>A desktop material tool I developed to connect multi-view AI analysis, human review, region binding, and an editable effect stack—so surface changes on existing 3D assets remain inspectable, adjustable, and comparable.</p>\n                <ul class=\"tags\" aria-label=\"Project tools\"><li>Electron</li><li>TypeScript</li><li>Three.js</li><li>AI-assisted workflows</li><li>Material tools</li></ul>\n                <span class=\"text-link\">View project</span>\n              </div>\n            </a>",
+          "html": "<a class=\"project-link project-link-featured\" href=\"https://k-k-ing.github.io/MATE-v2/en/projects/mate-v2.html\" aria-label=\"View the MATE V2 case study\">\n              <div class=\"project-media project-media-mate\" data-optional-media><img src=\"assets/projects/mate-v2/camera-wine.webp\" alt=\"Vintage camera with burgundy leather and worn brass edges in MATE V2\" width=\"801\" height=\"560\" loading=\"lazy\" decoding=\"async\" data-hide-on-error></div>\n              <div class=\"project-copy\">\n                <p class=\"project-index\">02 / Core project · Personal tool prototype</p>\n                <h3>MATE V2 — Material Editing for AI-Generated 3D Assets</h3>\n                <p>I built MATE to edit materials on AI-generated models. The case study covers recoloring worn camera leather, baking 4K maps and comparing results in Blender and Unreal Engine.</p>\n                <ul class=\"tags\" aria-label=\"Project tools\"><li>Electron</li><li>TypeScript</li><li>Three.js</li><li>AI-assisted workflows</li><li>Material tools</li></ul>\n                <span class=\"text-link\">View project</span>\n              </div>\n            </a>",
           "source": {
             "file": "en/index.html",
             "line": 79
           }
         },
         "zh": {
-          "title": "MATE — AI 材质分析与程序化做旧",
+          "title": "MATE V2 — AI 三维资产的材质编辑与外观验证",
           "subtitle": null,
-          "summary": "我开发的桌面材质工具，将多视角 AI 分析、人工审核、区域绑定与可编辑效果栈连接起来，让已有 3D 资产的表面变化可以继续检查、调整和比较。",
+          "summary": "我开发了 MATE，用来局部编辑 AI 生成模型的材质。案例展示如何给相机皮革换色并保留磨损、烘焙 4K 贴图，以及在 Blender 和 Unreal Engine 中对照检查。",
           "status": "02 / 核心项目 · 个人工具原型",
           "techTags": [
             "Electron",
@@ -129,15 +129,15 @@
             "材质工具"
           ],
           "media": {
-            "src": "assets/projects/mate/screens/material-profile.webp",
-            "alt": "MATE 中的模型表面处理预览与材质参数 Inspector",
-            "width": 2559,
-            "height": 1335
+            "src": "assets/projects/mate-v2/camera-wine.webp",
+            "alt": "MATE V2 中换成酒红色皮革、保留金属边缘磨损的复古相机",
+            "width": 801,
+            "height": 560
           },
-          "projectUrl": "projects/mate.html",
-          "ariaLabel": "查看 MATE 材质工具项目",
+          "projectUrl": "https://k-k-ing.github.io/MATE-v2/projects/mate-v2.html",
+          "ariaLabel": "查看 MATE V2 项目案例",
           "ctaLabel": "查看项目",
-          "html": "<a class=\"project-link project-link-featured\" href=\"projects/mate.html\" aria-label=\"查看 MATE 材质工具项目\">\n              <div class=\"project-media project-media-mate\" data-optional-media>\n                <img src=\"assets/projects/mate/screens/material-profile.webp\" alt=\"MATE 中的模型表面处理预览与材质参数 Inspector\" width=\"2559\" height=\"1335\" loading=\"lazy\" decoding=\"async\" data-hide-on-error>\n              </div>\n              <div class=\"project-copy\">\n                <p class=\"project-index\">02 / 核心项目 · 个人工具原型</p>\n                <h3>MATE — AI 材质分析与程序化做旧</h3>\n                <p>我开发的桌面材质工具，将多视角 AI 分析、人工审核、区域绑定与可编辑效果栈连接起来，让已有 3D 资产的表面变化可以继续检查、调整和比较。</p>\n                <ul class=\"tags\" aria-label=\"项目工具\">\n                  <li>Electron</li>\n                  <li>TypeScript</li>\n                  <li>Three.js</li>\n                  <li>AI 辅助工作流</li>\n                  <li>材质工具</li>\n                </ul>\n                <span class=\"text-link\">查看项目</span>\n              </div>\n            </a>",
+          "html": "<a class=\"project-link project-link-featured\" href=\"https://k-k-ing.github.io/MATE-v2/projects/mate-v2.html\" aria-label=\"查看 MATE V2 项目案例\">\n              <div class=\"project-media project-media-mate\" data-optional-media>\n                <img src=\"assets/projects/mate-v2/camera-wine.webp\" alt=\"MATE V2 中换成酒红色皮革、保留金属边缘磨损的复古相机\" width=\"801\" height=\"560\" loading=\"lazy\" decoding=\"async\" data-hide-on-error>\n              </div>\n              <div class=\"project-copy\">\n                <p class=\"project-index\">02 / 核心项目 · 个人工具原型</p>\n                <h3>MATE V2 — AI 三维资产的材质编辑与外观验证</h3>\n                <p>我开发了 MATE，用来局部编辑 AI 生成模型的材质。案例展示如何给相机皮革换色并保留磨损、烘焙 4K 贴图，以及在 Blender 和 Unreal Engine 中对照检查。</p>\n                <ul class=\"tags\" aria-label=\"项目工具\">\n                  <li>Electron</li>\n                  <li>TypeScript</li>\n                  <li>Three.js</li>\n                  <li>AI 辅助工作流</li>\n                  <li>材质工具</li>\n                </ul>\n                <span class=\"text-link\">查看项目</span>\n              </div>\n            </a>",
           "source": {
             "file": "index.html",
             "line": 98

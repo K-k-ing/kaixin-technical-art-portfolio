@@ -1,8 +1,10 @@
+import { MATE_URL } from '../projects-data.js';
+
 export const WORLD={width:1800,height:1040};
 export const START={x:800,y:735};
 export const TARGETS=[
 {id:'worldir',label:'WORLDIR',x:375,y:423,r:241,depth:.88,approach:{x:630,y:620},color:'#8fd5c4',asset:'worldir',link:'https://k-k-ing.github.io/kaixin-technical-art-portfolio/projects/worldir.html',title:'WORLDIR · 场景编译',text:'从证据、提案与接受决策，到固定 Build Plan。在遗迹星球里探索合成输入与明确的设计推断。'},
-{id:'mate',label:'MATE',x:930,y:300,r:190,depth:.94,approach:{x:980,y:620},color:'#f5a0a2',asset:'mate',link:'https://k-k-ing.github.io/kaixin-technical-art-portfolio/projects/mate.html#material-control',title:'MATE · 材质工作室',text:'围绕真实资产，检查材质建议与可编辑效果。这里提供独立的浏览器表面处理示意。'},
+{id:'mate',label:'MATE',x:930,y:300,r:190,depth:.94,approach:{x:980,y:620},color:'#f5a0a2',asset:'mate',link:MATE_URL,title:'MATE V2 · 材质工作室',text:'围绕真实资产，检查材质建议与可编辑效果。这里提供独立的浏览器表面处理示意。'},
 {id:'procedural',label:'PROCEDURAL',x:1470,y:380,r:205,depth:.90,approach:{x:1240,y:610},color:'#bbadf0',asset:'procedural',link:'https://k-k-ing.github.io/kaixin-technical-art-portfolio/projects/track-assembly.html',title:'PROCEDURAL · 程序化搭建',text:'Spline、区域规则与重复网格组成搭建流程。在积木星球里尝试独立的参数化搭建实验。'},
 {id:'npc',label:'AI NPC',x:1495,y:855,r:215,depth:1.08,approach:{x:1205,y:760},color:'#ffc690',asset:'camp',title:'AI NPC · 篝火营地'}];
 export const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));

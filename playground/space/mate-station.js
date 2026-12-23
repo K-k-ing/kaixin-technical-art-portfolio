@@ -51,8 +51,8 @@ export function mount(host, { onExit = () => {}, onComplete = () => {}, reducedM
           <p class="mate-station-status" role="status" aria-live="polite">试着提高掉漆或积灰，让飞船留下你的处理痕迹。</p>
         </aside>
       </div>
-      <footer class="mate-station-footer"><span>浏览器材质示意 · 未运行 MATE 原程序，不输出 PBR</span><a class="mate-station-source" target="_blank" rel="noopener noreferrer">查看 MATE 公开案例 ↗</a></footer>
-      <details class="mate-station-evidence"><summary>查看已公开原型截图 · 已记录证据</summary><p>下图来自原型的公开记录，与上方浏览器参数独立。原项目的纹理烘焙、PBR 输出与资产打包尚未完成。</p><div class="mate-station-evidence-grid"></div></details>
+      <footer class="mate-station-footer"><span>浏览器材质示意 · 未运行 MATE 原程序，不输出 PBR</span><a class="mate-station-source" target="_blank" rel="noopener noreferrer">查看 MATE V2 案例 ↗</a></footer>
+      <details class="mate-station-evidence"><summary>查看已公开原型截图 · 已记录证据</summary><p>下图来自早期飞行器实验，与上方浏览器参数独立。相机材质编辑、4K 烘焙与跨引擎对照见 MATE V2 案例。</p><div class="mate-station-evidence-grid"></div></details>
     </div>`;
   host.append(root);
   const $ = (selector) => root.querySelector(selector);
@@ -245,7 +245,8 @@ export function mount(host, { onExit = () => {}, onComplete = () => {}, reducedM
   root.addEventListener('keyup',(event)=>{event.stopPropagation();},{signal});
 
   const source=$('.mate-station-source');
-  source.href=project?.externalUrl||'https://k-k-ing.github.io/kaixin-technical-art-portfolio/projects/mate.html#material-control';
+  source.href = project.externalUrl;
+  if (new URLSearchParams(location.search).get('lang') === 'en') source.textContent = 'View MATE V2 case study ↗';
   for(const item of project?.gallery?.slice(0,2)||[]){
     const figure=document.createElement('figure');const img=document.createElement('img');const caption=document.createElement('figcaption');
     img.src=new URL(`../${item.src.replace(/^\.\//,'')}`,import.meta.url).href;img.alt=item.captionZh;img.loading='lazy';caption.textContent=item.captionZh;

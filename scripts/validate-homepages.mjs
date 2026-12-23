@@ -138,10 +138,15 @@ try {
     if (!check(insideRoot(target) && exists(target), `Protected file is missing or outside workspace: ${file}`)) continue;
     const bytes = fs.readFileSync(target);
     const digest = (value) => crypto.createHash('sha256').update(value).digest('hex').toUpperCase();
-    let unchanged = digest(bytes) === String(hash).toUpperCase();
+    const migrated = baseline.authorizedMateV2?.files?.[file];
+    const expectedHash = String(migrated ?? hash).toUpperCase();
+    let unchanged = digest(bytes) === expectedHash;
+    if (!unchanged && migrated && file.endsWith('.html')) {
+      unchanged = digest(bytes.toString('utf8').replace(/\r\n/g, '\n')) === expectedHash;
+    }
     // The approved dark-theme follow-up adds only these two stylesheet imports.
     // Keep the original baseline and verify all remaining page content against it.
-    if (!unchanged && /^(?:en\/)?projects\/(?:worldir|mate|track-assembly|ai-asset-pipeline|ai-npc)\.html$/.test(file)) {
+    if (!unchanged && !migrated && /^(?:en\/)?projects\/(?:worldir|mate|track-assembly|ai-asset-pipeline|ai-npc)\.html$/.test(file)) {
       const prefix = file.startsWith('en/') ? '../../' : '../';
       const lines = bytes.toString('utf8').replace(/\r\n/g, '\n').split('\n');
       const imports = ['design-tokens.css', 'project-theme.css'].map((name) => `  <link rel="stylesheet" href="${prefix}${name}">`);
@@ -150,7 +155,7 @@ try {
         unchanged = [original, original.replace(/\n/g, '\r\n')].some((value) => digest(value) === String(hash).toUpperCase());
       }
     }
-    check(unchanged, `Protected file changed beyond approved theme imports: ${file}`);
+    check(unchanged, `Protected file differs from its approved version: ${file}`);
     report.protectedFiles += 1;
   }
 } catch (error) {
@@ -159,6 +164,7 @@ try {
 
 const expectedIds = ['worldir', 'mate', 'asset-pipeline', 'track-assembly', 'ai-npc'];
 const expectedSlugs = ['worldir', 'mate', 'ai-asset-pipeline', 'track-assembly', 'ai-npc'];
+const mateUrl = locale => `https://k-k-ing.github.io/MATE-v2/${locale === 'en' ? 'en/' : ''}projects/mate-v2.html`;
 const homeRoutes = [
   { file: 'index.html', locale: 'en', lang: 'en' },
   { file: 'en/index.html', locale: 'en', lang: 'en' },
@@ -188,6 +194,13 @@ if (!options.protectedOnly) {
     check(links.some((tag) => tag.attrs.href === '#playground'), `${route.file}: AI Playground must link to the in-page #playground section.`);
     check(links.some((tag) => tag.attrs.href.endsWith(`playground/space/index.html?lang=${route.locale}`)), `${route.file}: missing locale-aware Playground entry.`);
     for (const slug of expectedSlugs) {
+      if (slug === 'mate') {
+        for (const section of ['work', 'project-library', 'experience']) {
+          const body = dom.html.split(`<section id="${section}"`)[1]?.split('</section>')[0] || '';
+          check(body.includes(`href="${mateUrl(route.locale)}"`), `${route.file}#${section}: missing localized MATE V2 link.`);
+        }
+        continue;
+      }
       const destination = path.resolve(root, route.locale === 'en' ? `en/projects/${slug}.html` : `projects/${slug}.html`);
       check(links.some((tag) => {
         const href = tag.attrs.href.split(/[?#]/)[0];
@@ -200,10 +213,25 @@ if (!options.protectedOnly) {
     check(!names.some((name) => ['styles.css', 'geometry.css', 'script.js', 'worldir.css', 'worldir.js', 'mate.css', 'mate.js', 'track.css', 'track.js'].includes(name)), `${route.file}: homepage must not load legacy shared/detail CSS or JS.`);
   }
 
-  // Check immutable detail/resume backlinks as well as the generated-page links.
+  // Include project navigation, historical aliases and links in the downloadable resumes.
   for (const file of Object.keys(baseline?.files || {}).filter((name) => /\.html?$/.test(name))) {
     const target = path.join(root, file);
-    if (exists(target)) references(target, true);
+    if (!exists(target)) continue;
+    const dom = references(target, true);
+    const url = mateUrl(file.startsWith('en/') ? 'en' : 'zh');
+    const count = dom.tags.filter(tag => tag.name === 'a' && tag.attrs.href === url).length;
+    if (file.endsWith('/worldir.html')) check(count === 3, `${file}: expected three MATE V2 links.`);
+    if (file.endsWith('/track-assembly.html') || file.endsWith('resume-source.html')) {
+      check(count === 1, `${file}: missing localized MATE V2 link.`);
+    }
+    if (/\/(mate|asset-weathering)\.html$/.test(file)) {
+      check(count === 1 && dom.html.includes(`rel="canonical" href="${url}"`) &&
+        dom.html.includes(`content="0; url=${url}"`), `${file}: invalid MATE V2 redirect.`);
+    }
+  }
+  for (const [locale, file] of [['zh','assets/resume/Kaixin_Kang_Technical_Artist_Resume.pdf'], ['en','en/assets/resume/Kaixin_Kang_Technical_Artist_Resume_EN.pdf']]) {
+    const target = path.join(root, file);
+    check(exists(target) && fs.readFileSync(target).includes(`/URI (${mateUrl(locale)})`), `${file}: missing MATE V2 annotation.`);
   }
   for (const css of ['design-tokens.css', 'homepage.css']) {
     const file = path.join(root, css);
@@ -230,8 +258,8 @@ if (!options.protectedOnly) {
         if (!check(Boolean(content), `Project ${project.id}: missing locale ${locale}.`)) continue;
         for (const field of ['title', 'summary', 'status', 'projectUrl']) check(typeof content[field] === 'string' && content[field].trim().length > 0, `Project ${project.id}/${locale}: missing ${field}.`);
         check(Array.isArray(content.techTags) && content.techTags.length > 0, `Project ${project.id}/${locale}: missing original tech tags.`);
-        const expected = `${locale === 'en' ? 'en/' : ''}projects/${expectedSlugs[i]}.html`;
-        check(content.projectUrl === expected, `Project ${project.id}/${locale}: projectUrl must be repo-root relative ${expected}.`);
+        const expected = project.id === 'mate' ? mateUrl(locale) : `${locale === 'en' ? 'en/' : ''}projects/${expectedSlugs[i]}.html`;
+        check(content.projectUrl === expected, `Project ${project.id}/${locale}: expected projectUrl ${expected}.`);
         for (const [field, value] of [['projectUrl', content.projectUrl], ['media.src', content.media?.src]]) {
           if (typeof value === 'string') resolveLocal(value, path.join(root, 'index.html'), `Project ${project.id}/${locale} ${field}`);
           else check(false, `Project ${project.id}/${locale}: missing ${field}.`);

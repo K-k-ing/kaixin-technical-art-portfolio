@@ -20,7 +20,7 @@ node scripts/build-homepages.mjs
 node scripts/validate-homepages.mjs
 ```
 
-Both commands use the installed Node runtime and built-in modules only; no npm install or package dependency is required. Validation is read-only and performs no network requests. The generator is restricted to its three declared HTML outputs.
+Both commands use the installed Node runtime and built-in modules only; no npm install or package dependency is required. Validation is read-only and performs no network requests. The generator writes the three homepages and four localized MATE compatibility redirects.
 
 ## Routes and language boundaries
 
@@ -30,7 +30,7 @@ Both commands use the installed Node runtime and built-in modules only; no npm i
 | `en/index.html` | English compatibility route | `projects/*.html`, relative to `/en/` | `resume-source.html` |
 | `zh/index.html` | Chinese | `../projects/*.html` | `../resume-source.html` |
 
-Existing `projects/*.html` stay Chinese and existing `en/projects/*.html` stay English. Their content, layout, scripts and media remain unchanged; the approved shared dark theme is loaded through `design-tokens.css` and `project-theme.css` after each page's existing styles. Existing `asset-weathering.html` and `json-generator.html` redirects remain intact. ROOT becoming English does not change the language of root detail or resume routes.
+Existing `projects/*.html` stay Chinese and existing `en/projects/*.html` stay English. ROOT becoming English does not change the language of root detail or resume routes. The standalone MATE V2 project uses absolute HTTPS URLs in `data/projects.json`. Both `mate.html` and `asset-weathering.html` under each project's language directory redirect directly to that language's V2 page. The renderer maps legacy section IDs where possible. The Playground uses the same two destinations in `playground/projects-data.js`, chosen by `?lang=en` or the Chinese default. Keep the game simulation separate from the linked project.
 
 Data stores asset and detail paths relative to the repository root, without a leading slash. The renderer rebases them for the output directory: `assets/...` becomes `../assets/...` in both nested homepages; `en/projects/worldir.html` becomes `projects/worldir.html` from the English compatibility homepage. Do not run literal string replacement over prose/HTML to rebase URLs.
 
@@ -82,7 +82,7 @@ The homepage remains useful without JavaScript. JavaScript enhances navigation, 
 
 `scripts/validate-homepages.mjs` checks:
 
-- Original SHA-256 equality for 37 protected detail, shared source, resume HTML/CSS, and original resume binary files. Ten case-study HTML pages may include the two exact approved theme stylesheet imports; after excluding only those imports and normalizing checkout line endings, their original content must still match the unchanged baseline.
+- SHA-256 equality for 37 protected files. The original hashes remain intact. The `authorizedMateV2` entries pin only the four generated redirects, four pages with adjacent project links, and the two HTML and two PDF resumes with updated hyperlinks. The remaining case studies retain the approved theme-import exception.
 - Three generated routes, correct HTML languages, generator notices, required compatibility anchors, and isolated assets.
 - Every homepage local anchor/link, image, script, stylesheet, video/poster, source/srcset target, plus all protected detail/resume local anchor backlinks.
 - The five locale-correct project links in every route; bilingual manifest entries, categories, media dimensions/alt text, and section completeness.

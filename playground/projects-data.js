@@ -1,4 +1,8 @@
-// Public-source audit, 2026-10-10. Status refers to original projects; demoType refers to browser interactions.
+// Status refers to original projects; demoType refers to browser interactions.
+const english = new URLSearchParams(globalThis.location?.search).get('lang') === 'en';
+export const MATE_URL = english
+  ? 'https://k-k-ing.github.io/MATE-v2/en/projects/mate-v2.html'
+  : 'https://k-k-ing.github.io/MATE-v2/projects/mate-v2.html';
 export const PROJECTS = [
   {
     "id": "worldir",
@@ -46,8 +50,8 @@ export const PROJECTS = [
   {
     "id": "mate",
     "slug": "mate",
-    "titleEn": "MATE — Material Studio",
-    "titleZh": "MATE — 材质工作室",
+    "titleEn": "MATE V2 — Material Studio",
+    "titleZh": "MATE V2 — 材质工作室",
     "category": "mate",
     "summaryEn": "Inspect GLB assets, review external-model material proposals, bind actual targets and iterate editable paint-chipping and dust effects. Compare two published screenshots of the same aircraft.",
     "summaryZh": "检查 GLB、审核外部模型材质建议、绑定真实目标，并迭代可编辑掉漆与积灰效果。对比同一飞行器的两张公开截图。",
@@ -62,7 +66,7 @@ export const PROJECTS = [
     "demoType": "INTERACTIVE SIMULATION",
     "evidenceSources": [
       {
-        "url": "https://k-k-ing.github.io/kaixin-technical-art-portfolio/projects/mate.html#material-control",
+        "url": MATE_URL,
         "label": "Public portfolio case study / 公开案例"
       }
     ],
@@ -84,13 +88,13 @@ export const PROJECTS = [
         "captionZh": "真实可编辑效果栈界面。"
       }
     ],
-    "video": "https://k-k-ing.github.io/kaixin-technical-art-portfolio/assets/projects/mate/video/mate-overview.mp4",
-    "externalUrl": "https://k-k-ing.github.io/kaixin-technical-art-portfolio/projects/mate.html#material-control",
+    "video": "https://k-k-ing.github.io/MATE-v2/assets/projects/mate-v2/camera/session.webm",
+    "externalUrl": MATE_URL,
     "stationId": "mate",
     "interactionType": "material-comparison",
     "publicDisclosureStatus": "PUBLIC_PORTFOLIO",
-    "knownLimitationsEn": "The comparison is recorded evidence; browser knobs are a separate visual simulation. Texture baking, PBR export and asset packaging are unfinished. Candidate-mask coverage is not segmentation accuracy.",
-    "knownLimitationsZh": "对比为已记录证据；网页参数是独立视觉模拟。纹理烘焙、PBR 输出与资产打包尚未完成。候选遮罩覆盖率不等于分区准确率。"
+    "knownLimitationsEn": "The browser controls simulate surface edits. See the MATE V2 case study for recorded 4K material baking and engine comparisons.",
+    "knownLimitationsZh": "网页参数只模拟表面编辑。4K 材质烘焙与跨引擎对照的实际记录见 MATE V2 案例。"
   },
   {
     "id": "npc",
